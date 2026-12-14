@@ -16,6 +16,7 @@ jobs:
       - uses: ruby/setup-ruby@v1
         with:
           ruby-version: ${{ matrix.ruby }}
-      - run: gem install minitest webrick
+      - run: gem install minitest webrick railties actionmailer
       - run: ruby test/delivery_method_test.rb
+      - run: ruby test/railtie_integration_test.rb
       - run: gem build sequenzy-rails.gemspec

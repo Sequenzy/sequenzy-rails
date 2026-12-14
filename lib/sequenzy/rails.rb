@@ -7,7 +7,7 @@ if defined?(::Rails::Railtie)
   module Sequenzy
     module Rails
       class Railtie < ::Rails::Railtie
-        initializer "sequenzy.action_mailer" do
+        initializer "sequenzy.action_mailer", before: "action_mailer.set_configs" do
           ActiveSupport.on_load(:action_mailer) do
             add_delivery_method :sequenzy, Sequenzy::Rails::DeliveryMethod
           end
