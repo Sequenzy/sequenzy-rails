@@ -8,6 +8,8 @@ require "rails"
 require "action_mailer/railtie"
 require_relative "../lib/sequenzy-rails"
 
+class SequenzyTestApp < Rails::Application; end
+
 class RailtieIntegrationTest < Minitest::Test
   def test_railtie_registers_sequenzy_before_action_mailer_set_configs
     captured = []
@@ -26,17 +28,15 @@ class RailtieIntegrationTest < Minitest::Test
     thread = Thread.new { server.start }
     port = server.config[:Port]
 
-    app_class = Class.new(Rails::Application) do
-      config.eager_load = false
-      config.secret_key_base = "railtie-test-secret"
-      config.logger = Logger.new(File::NULL)
-      config.action_mailer.delivery_method = :sequenzy
-      config.action_mailer.sequenzy_settings = {
-        api_key: "seq_live_railtie_test",
-        base_url: "http://127.0.0.1:#{port}"
-      }
-    end
-    app_class.initialize!
+    SequenzyTestApp.config.eager_load = false
+    SequenzyTestApp.config.secret_key_base = "railtie-test-secret"
+    SequenzyTestApp.config.logger = Logger.new(File::NULL)
+    SequenzyTestApp.config.action_mailer.delivery_method = :sequenzy
+    SequenzyTestApp.config.action_mailer.sequenzy_settings = {
+      api_key: "seq_live_railtie_test",
+      base_url: "http://127.0.0.1:#{port}"
+    }
+    SequenzyTestApp.initialize!
 
     mailer_class = Class.new(ActionMailer::Base) do
       default from: "Acme <hello@acme.dev>"
